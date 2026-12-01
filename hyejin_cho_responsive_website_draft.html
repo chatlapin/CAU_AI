@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{A}}" />
+  <title>Hyejin Cho | Academic Website</title>
+  <style>
+    :root {
+      --navy: #17253a;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #202b3c;
+      --muted: #64748b;
+      --line: #e5eaf1;
+      --soft: #f5f8fc;
+      --white: #ffffff;
+      --max: 1160px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(23, 37, 58, .06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--blue); }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 28px;
+    }
+    .brand { color: var(--navy); font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+    .nav a { color: #40506a; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+    .nav a:hover, .nav a.active { color: var(--blue); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: white;
+      color: var(--navy); border-radius: 9px; padding: 8px 12px; cursor: pointer;
+    }
+    main section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+    .hero { padding: 82px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 64px; align-items: center; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { color: var(--navy); font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -.055em; margin: 14px 0 18px; }
+    h2 { color: var(--navy); font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 12px; }
+    h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.12rem; }
+    p { margin: 0 0 14px; }
+    .lead { color: #526176; font-size: 1.12rem; max-width: 690px; }
+    .position { color: #34445c; font-weight: 650; margin-bottom: 18px; }
+    .hero-photo {
+      min-height: 340px; border-radius: 20px; background: var(--soft);
+      border: 1px dashed #b9c7da; display: grid; place-items: center;
+      color: var(--muted); text-align: center; padding: 24px;
+    }
+    .hero-photo img { width: 100%; height: 100%; max-height: 430px; object-fit: cover; border-radius: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px; border-radius: 8px;
+      background: var(--blue); color: white; font-weight: 700; border: 1px solid var(--blue);
+      cursor: pointer; transition: .18s ease;
+    }
+    .btn:hover { background: var(--blue-dark); color: white; transform: translateY(-1px); }
+    .btn.secondary { background: white; color: var(--blue); }
+    .btn.secondary:hover { background: #eff6ff; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .section-intro { color: var(--muted); max-width: 700px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cards.two { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: white; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card p, .muted { color: var(--muted); }
+    .tag { display: inline-block; color: var(--blue); background: #eff6ff; padding: 4px 9px; border-radius: 999px; font-size: .76rem; font-weight: 750; margin-bottom: 12px; }
+    .text-link { color: var(--blue); font-weight: 700; display: inline-block; margin-top: 8px; }
+    .profile-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .fact { border-top: 2px solid var(--blue); padding: 18px 18px 8px; background: var(--soft); border-radius: 0 0 10px 10px; }
+    .fact strong { display: block; color: var(--navy); margin-bottom: 5px; }
+    .page-intro { background: var(--soft); padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .page-intro h1 { font-size: clamp(2.4rem, 4vw, 3.5rem); margin: 8px 0 12px; }
+    .page-intro p { color: var(--muted); max-width: 760px; font-size: 1.05rem; }
+    .timeline { border-left: 2px solid #dbe5f2; margin-left: 8px; padding-left: 28px; }
+    .timeline-item { position: relative; padding: 0 0 28px; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -36px; top: 7px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--blue); border: 3px solid white; box-shadow: 0 0 0 1px var(--blue);
+    }
+    .timeline-date { color: var(--blue); font-size: .84rem; font-weight: 800; }
+    .publication-list { border-top: 1px solid var(--line); }
+    .publication {
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 82px 1fr; gap: 20px;
+    }
+    .pub-year { color: var(--blue); font-weight: 800; }
+    .pub-meta { color: var(--muted); font-size: .92rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+    .filter-btn {
+      border: 1px solid var(--line); color: #526176; background: white;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 650;
+    }
+    .filter-btn.active { color: white; background: var(--blue); border-color: var(--blue); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 42px; }
+    .stat { background: var(--soft); border-radius: 12px; padding: 20px; }
+    .stat strong { display: block; color: var(--navy); font-size: 1.7rem; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+    .profile-link { display: flex; flex-direction: column; gap: 6px; min-height: 128px; }
+    .contact-panel { background: var(--soft); border-radius: 16px; padding: 30px; }
+    .contact-row { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .contact-row:last-child { border-bottom: 0; }
+    .contact-label { color: var(--muted); font-weight: 650; }
+    .site-footer { background: #f8fafc; padding: 42px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 30px; align-items: start; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: .9rem; }
+    .copyright { color: #8995a6; font-size: .82rem; margin-top: 22px; }
+    .placeholder { color: #8a96a8; font-style: italic; }
+    .hidden { display: none !important; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr .75fr; gap: 28px; }
+      .nav { gap: 12px; }
+      .nav a { font-size: .82rem; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      .header-inner { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav {
+        display: none; position: absolute; top: 66px; left: 0; right: 0;
+        background: white; border-bottom: 1px solid var(--line);
+        padding: 14px 18px 20px; flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 11px 4px; font-size: .95rem; border-bottom: 1px solid #f0f3f7; }
+      main section { padding: 60px 0; }
+      .hero { padding: 56px 0; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo { min-height: 250px; order: -1; }
+      .section-head { display: block; }
+      .cards, .cards.two, .profile-facts, .stats { grid-template-columns: 1fr; }
+      .publication { grid-template-columns: 1fr; gap: 4px; }
+      .contact-row { grid-template-columns: 1fr; gap: 2px; }
+      .footer-inner { flex-direction: column; }
+      .page-intro { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Hyejin Cho home">HYEJIN CHO</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">CV &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Academic Profile &amp; Research Portfolio</div>
+          <h1>Hyejin Cho</h1>
+          <div class="position">Brain Korea (BK) Research Professor<br />Chung-Ang University · Seoul, South Korea</div>
+          <p class="lead">An economist working at the intersection of macroeconomic dynamics, policy evaluation, and AI-driven economic forecasting.</p>
+          <div class="actions">
+            <a class="btn" href="#research">View Research</a>
+            <a class="btn secondary" href="{{B}}" target="_blank" rel="noopener">Download CV</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <span>Profile photo placeholder<br />{{C}}</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">At a Glance</div><h2>Academic Profile</h2></div>
+        </div>
+        <div class="profile-facts">
+          <div class="fact"><strong>Current Position</strong><p>BK Research Professor<br />Chung-Ang University</p><a class="text-link" href="#about">About Me →</a></div>
+          <div class="fact"><strong>Academic Career</strong><p>Academic experience in Korea, the United Kingdom, and France.</p><a class="text-link" href="#appointments">View Career →</a></div>
+          <div class="fact"><strong>Research Focus</strong><p>Macroeconomics, policy evaluation, AI and big data.</p><a class="text-link" href="#research">Explore Research →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="home-interests">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Research Areas</div><h2>Research Interests</h2></div><a class="text-link" href="#research">All Research →</a></div>
+        <div class="cards">
+          <article class="card"><span class="tag">01</span><h3>Macroeconomic Dynamics</h3><p>Dynamic macroeconomic modeling and overlapping generations (OLG) models.</p><a class="text-link" href="#research">Explore →</a></article>
+          <article class="card"><span class="tag">02</span><h3>Policy Evaluation</h3><p>Quantitative evaluation of economic policies and their implications.</p><a class="text-link" href="#research">Explore →</a></article>
+          <article class="card"><span class="tag">03</span><h3>AI &amp; Economic Forecasting</h3><p>Data-driven economic forecasting using AI and big data.</p><a class="text-link" href="#research">Explore →</a></article>
+          <article class="card"><span class="tag">04</span><h3>Environmental &amp; Climate Economics</h3><p>Optimal carbon taxation and environmental policy under asymmetric information.</p><a class="text-link" href="#research">Explore →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="home-publications">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Selected Work</div><h2>Selected Publications</h2></div><a class="text-link" href="#publications">View All Publications →</a></div>
+        <div class="publication-list">
+          <article class="publication"><div class="pub-year">{{D}}</div><div><h3>{{E}}</h3><p class="pub-meta">{{F}}</p><a class="text-link" href="{{G}}" target="_blank" rel="noopener">View Paper →</a></div></article>
+          <article class="publication"><div class="pub-year">{{H}}</div><div><h3>{{I}}</h3><p class="pub-meta">{{J}}</p><a class="text-link" href="{{K}}" target="_blank" rel="noopener">View Paper →</a></div></article>
+          <article class="publication"><div class="pub-year">{{L}}</div><div><h3>{{M}}</h3><p class="pub-meta">{{N}}</p><a class="text-link" href="{{O}}" target="_blank" rel="noopener">View Paper →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="home-current">
+      <div class="container">
+        <div class="eyebrow">Ongoing Work</div><h2>Current Research</h2>
+        <article class="card" style="margin-top:24px">
+          <h3>Optimal Carbon Taxation under Asymmetric Information</h3>
+          <p>{{P}}</p>
+          <a class="text-link" href="#research">Explore Current Research →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <div class="page-intro" id="about">
+      <div class="container"><div class="eyebrow">About</div><h1>About Me</h1><p>Academic background, professional experience, and international career.</p></div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Biography</div><h2>Academic Biography</h2></div></div>
+        <p class="lead">I am a Brain Korea (BK) Research Professor at Chung-Ang University, where I conduct research on policy evaluation and economic forecasting using AI and big data.</p>
+        <p>My academic career spans institutions in Korea, the United Kingdom, and France. I previously served as an Associate Professor at ESLSCA University in Paris, a Lecturer at Durham University, and an Assistant Lecturer at Sciences Po Paris.</p>
+        <p>My research focuses on macroeconomic dynamics, overlapping generations (OLG) models, policy evaluation, and life-cycle decision-making. My current work explores optimal carbon taxation under asymmetric information and data-driven approaches to economic forecasting.</p>
+        <p>I hold a Ph.D. in Economics and a Master's degree in Applied Mathematics and Machine Learning from Université Paris 1 Panthéon-Sorbonne.</p>
+      </div>
+    </section>
+    <section id="appointments">
+      <div class="container">
+        <div class="eyebrow">Professional Experience</div><h2>Academic Appointments</h2>
+        <div class="timeline" style="margin-top:30px">
+          <div class="timeline-item"><div class="timeline-date">{{Q}}</div><h3>Brain Korea (BK) Research Professor</h3><p>Chung-Ang University · Seoul, South Korea</p></div>
+          <div class="timeline-item"><div class="timeline-date">{{R}}</div><h3>Associate Professor</h3><p>ESLSCA University · Paris, France</p></div>
+          <div class="timeline-item"><div class="timeline-date">{{S}}</div><h3>Lecturer</h3><p>Durham University · United Kingdom</p></div>
+          <div class="timeline-item"><div class="timeline-date">{{T}}</div><h3>Assistant Lecturer</h3><p>Sciences Po · Paris, France</p></div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Academic Background</div><h2>Education</h2>
+        <div class="cards two" style="margin-top:28px">
+          <article class="card"><h3>Ph.D. in Economics</h3><p>Université Paris 1 Panthéon-Sorbonne</p><p class="muted">{{U}}</p></article>
+          <article class="card"><h3>Master's in Applied Mathematics and Machine Learning</h3><p>Université Paris 1 Panthéon-Sorbonne</p><p class="muted">{{V}}</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Academic Contributions</div><h2>Academic Activities</h2>
+        <div class="card"><p>{{W}}</p></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <div class="page-intro" id="research">
+      <div class="container"><div class="eyebrow">Research</div><h1>Research</h1><p>Research interests, current research, and academic projects.</p></div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Areas of Interest</div><h2>Research Interests</h2>
+        <div class="cards" style="margin-top:28px">
+          <article class="card"><span class="tag">01</span><h3>Macroeconomic Dynamics</h3><p>Dynamic macroeconomic modeling, OLG models, and intergenerational transfer mechanisms.</p></article>
+          <article class="card"><span class="tag">02</span><h3>Policy Evaluation</h3><p>Quantitative evaluation of economic policies and their implications for households, firms, and the broader economy.</p></article>
+          <article class="card"><span class="tag">03</span><h3>AI &amp; Economic Forecasting</h3><p>Data-driven economic forecasting and the application of AI and big data to economic analysis.</p></article>
+          <article class="card"><span class="tag">04</span><h3>Environmental &amp; Climate Economics</h3><p>Optimal carbon taxation and environmental policy design under asymmetric information.</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Ongoing Work</div><h2>Current Research</h2>
+        <article class="card" style="margin-top:28px">
+          <span class="tag">Featured Research</span><h3>Optimal Carbon Taxation under Asymmetric Information</h3>
+          <p><strong>Research Question</strong><br />{{X}}</p>
+          <p><strong>Methodology</strong><br />{{Y}}</p>
+          <p><strong>Key Contribution</strong><br />{{Z}}</p>
+          <a class="text-link" href="#publications">Related Publications →</a>
+        </article>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Selected Work</div><h2>Research Projects</h2>
+        <div class="cards two" style="margin-top:28px">
+          <article class="card"><h3>{{AA}}</h3><p>{{AB}}</p><p class="muted">Period: {{AC}}</p></article>
+          <article class="card"><h3>{{AD}}</h3><p>{{AE}}</p><p class="muted">Period: {{AF}}</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Work Together</div><h2>Research Collaboration</h2>
+        <p class="section-intro">{{AG}}</p>
+        <div class="actions"><a class="btn" href="#contact">Get in Touch</a></div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <div class="page-intro" id="publications">
+      <div class="container"><div class="eyebrow">Academic Work</div><h1>Publications</h1><p>Academic papers, working papers, and conference presentations.</p></div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Research Output</div><h2>Publication Overview</h2>
+        <div class="stats">
+          <div class="stat"><strong>{{AH}}</strong><span>Journal Articles</span></div>
+          <div class="stat"><strong>{{AI}}</strong><span>Working Papers</span></div>
+          <div class="stat"><strong>{{AJ}}</strong><span>Conference Papers</span></div>
+        </div>
+        <div class="eyebrow">Browse Research</div><h2>Publication List</h2>
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="journal">Journal Articles</button>
+          <button class="filter-btn" data-filter="working">Working Papers</button>
+          <button class="filter-btn" data-filter="conference">Conference Papers</button>
+        </div>
+        <div class="publication-list" id="publicationList">
+          <article class="publication" data-type="journal"><div class="pub-year">{{AK}}</div><div><h3>{{AL}}</h3><p class="pub-meta">{{AM}}</p><a class="text-link" href="{{AN}}" target="_blank" rel="noopener">DOI / View Paper →</a></div></article>
+          <article class="publication" data-type="journal"><div class="pub-year">{{AO}}</div><div><h3>{{AP}}</h3><p class="pub-meta">{{AQ}}</p><a class="text-link" href="{{AR}}" target="_blank" rel="noopener">DOI / View Paper →</a></div></article>
+          <article class="publication" data-type="working"><div class="pub-year">{{AS}}</div><div><h3>{{AT}}</h3><p class="pub-meta">{{AU}}</p><a class="text-link" href="{{AV}}" target="_blank" rel="noopener">Download / View Paper →</a></div></article>
+          <article class="publication" data-type="conference"><div class="pub-year">{{AW}}</div><div><h3>{{AX}}</h3><p class="pub-meta">{{AY}}</p><a class="text-link" href="{{AZ}}" target="_blank" rel="noopener">Presentation / Details →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <div class="page-intro" id="teaching">
+      <div class="container"><div class="eyebrow">Education</div><h1>Teaching</h1><p>Courses, teaching experience, and student supervision.</p></div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Teaching Background</div><h2>Teaching Experience</h2>
+        <div class="timeline" style="margin-top:28px">
+          <div class="timeline-item"><div class="timeline-date">{{BA}}</div><h3>{{BB}}</h3><p>{{BC}}</p></div>
+          <div class="timeline-item"><div class="timeline-date">{{BD}}</div><h3>{{BE}}</h3><p>{{BF}}</p></div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Courses</div><h2>Courses Taught</h2>
+        <div class="cards two" style="margin-top:28px">
+          <article class="card"><h3>{{BG}}</h3><p>{{BH}}</p><p class="muted">{{BI}}</p></article>
+          <article class="card"><h3>{{BJ}}</h3><p>{{BK}}</p><p class="muted">{{BL}}</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Teaching Approach</div><h2>Teaching Philosophy</h2>
+        <p class="section-intro">{{BM}}</p>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Academic Guidance</div><h2>Student Supervision</h2>
+        <p class="section-intro">{{BN}}</p>
+        <div class="actions"><a class="btn" href="#contact">Contact Me</a></div>
+      </div>
+    </section>
+
+    <!-- CV & CONTACT -->
+    <div class="page-intro" id="contact">
+      <div class="container"><div class="eyebrow">Information</div><h1>CV &amp; Contact</h1><p>Curriculum vitae, academic profiles, and contact information.</p></div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Curriculum Vitae</div><h2>Download CV</h2>
+        <div class="card" style="margin-top:26px">
+          <h3>Hyejin Cho</h3><p>Brain Korea (BK) Research Professor · Chung-Ang University</p>
+          <a class="btn" href="{{BO}}" target="_blank" rel="noopener">Download Full CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Online Presence</div><h2>Academic Profiles</h2>
+        <div class="cards">
+          <a class="card profile-link" href="{{BP}}" target="_blank" rel="noopener"><h3>ORCID</h3><p>Researcher identifier and scholarly record.</p><span class="text-link">Visit Profile →</span></a>
+          <a class="card profile-link" href="{{BQ}}" target="_blank" rel="noopener"><h3>Google Scholar</h3><p>Publications and citation profile.</p><span class="text-link">Visit Profile →</span></a>
+          <a class="card profile-link" href="{{BR}}" target="_blank" rel="noopener"><h3>SSRN</h3><p>Research papers and working papers.</p><span class="text-link">Visit Profile →</span></a>
+          <a class="card profile-link" href="{{BS}}" target="_blank" rel="noopener"><h3>Scopus</h3><p>Research publications and author profile.</p><span class="text-link">Visit Profile →</span></a>
+          <a class="card profile-link" href="{{BT}}" target="_blank" rel="noopener"><h3>GitHub</h3><p>Research code, data, and projects.</p><span class="text-link">Visit Profile →</span></a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="eyebrow">Get in Touch</div><h2>Contact Information</h2>
+        <div class="contact-panel" style="margin-top:26px">
+          <h3>Hyejin Cho</h3>
+          <p>Brain Korea (BK) Research Professor<br />Chung-Ang University</p>
+          <div class="contact-row"><div class="contact-label">Email</div><div><a href="mailto:chohyejin@cau.ac.kr">chohyejin@cau.ac.kr</a></div></div>
+          <div class="contact-row"><div class="contact-label">Office</div><div>Office 1110, Centennial Hall (Building 310)</div></div>
+          <div class="contact-row"><div class="contact-label">Address</div><div>84 Heukseok-ro, Dongjak District, Seoul, South Korea</div></div>
+          <div class="actions"><a class="btn" href="mailto:chohyejin@cau.ac.kr">Send Email</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><a class="brand" href="#home">HYEJIN CHO</a><p class="muted">Brain Korea (BK) Research Professor<br />Chung-Ang University · Seoul, South Korea</p><a href="mailto:chohyejin@cau.ac.kr">chohyejin@cau.ac.kr</a></div>
+        <div class="footer-links">
+          <a href="{{BP}}" target="_blank" rel="noopener">ORCID</a>
+          <a href="{{BQ}}" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="{{BR}}" target="_blank" rel="noopener">SSRN</a>
+          <a href="{{BS}}" target="_blank" rel="noopener">Scopus</a>
+          <a href="{{BT}}" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Hyejin Cho. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Publication category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const publicationItems = document.querySelectorAll('#publicationList [data-type]');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        publicationItems.forEach(item => {
+          item.classList.toggle('hidden', filter !== 'all' && item.dataset.type !== filter);
+        });
+      });
+    });
+
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
